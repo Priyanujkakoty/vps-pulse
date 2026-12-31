@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-31T13:45:02Z",
-  "service_active": false,
-  "autotrading": false,
+  "generated_at": "2026-12-31T13:50:01Z",
+  "service_active": true,
+  "autotrading": true,
   "experts_loaded": 9,
   "open_positions": 0,
   "open_orders": 0,
   "ag_charts": 3,
-  "verifier_pass": false,
+  "verifier_pass": true,
   "equity": 4778.99,
   "daily_floor": 4532.29,
   "trailing_floor": 4618.24,
@@ -18,7 +18,7 @@
   "start_balance": 4700.97,
   "all_pnl": 78.01999999999953,
   "day_pnl": 8.159999999999854,
-  "uptime": "1 week, 2 days, 4 hours, 18 minutes",
+  "uptime": "1 week, 2 days, 4 hours, 23 minutes",
   "last_backup": "fx6v2-2026-12-31.tar.gz (14h ago)",
   "recent_trades": [
     {
@@ -145,10 +145,6 @@
       "parity": true
     }
   ],
-  "alerts": [
-    "Trading service is DOWN.",
-    "Auto-trading is OFF.",
-    "Verifier reported a failure \u2014 check logs."
-  ],
-  "system_ok": false
+  "alerts": [],
+  "system_ok": true
 }
