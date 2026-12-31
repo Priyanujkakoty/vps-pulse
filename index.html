@@ -144,7 +144,8 @@
       <div id="pairs"><div class="empty">Loading…</div></div>
       <div class="foot" style="margin-top:12px">
         <b>Live</b> = real money pairs. <b>Shadow</b> = log-only test pairs (no orders).
-        Selection = signals cleared the confidence bar. Parity = VPS scores match research model exactly.
+        Selected = signals cleared the confidence bar. Outcomes count <b>selected trades only</b>.
+        Parity = VPS scores match research model exactly.
       </div>
     </div>
   </div>
@@ -286,7 +287,7 @@ function render(d){
   // pairs
   const pw = document.getElementById("pairs");
   if(d.pairs && d.pairs.length){
-    let h = "<table><tr><th>Pair</th><th>Mode</th><th>Signals</th><th>Selected</th><th>Outcomes TP/SL</th><th>Parity</th></tr>";
+    let h = "<table><tr><th>Pair</th><th>Mode</th><th>Signals</th><th>Selected</th><th>Selected TP/SL</th><th>Parity</th></tr>";
     for(const p of d.pairs){
       const mode = p.mode==="live" ? pill("LIVE","g") : pill("Shadow","n");
       const par = p.parity===true ? pill("PASS","g") : (p.parity===false ? pill("FAIL","r") : pill("—","n"));
