@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:15:01Z",
+  "generated_at": "2026-12-31T14:18:05Z",
   "service_active": true,
   "autotrading": true,
   "experts_loaded": 9,
@@ -18,7 +18,7 @@
   "start_balance": 4700.97,
   "all_pnl": 78.01999999999953,
   "day_pnl": 8.159999999999854,
-  "uptime": "1 week, 2 days, 4 hours, 48 minutes",
+  "uptime": "1 week, 2 days, 4 hours, 51 minutes",
   "last_backup": "fx6v2-2026-12-31.tar.gz (14h ago)",
   "recent_trades": [
     {
@@ -119,7 +119,7 @@
     },
     {
       "symbol": "NZDUSD",
-      "mode": "shadow",
+      "mode": "live",
       "signals": 21,
       "selected": 0,
       "tp": 0,
@@ -128,7 +128,7 @@
     },
     {
       "symbol": "USDCAD",
-      "mode": "shadow",
+      "mode": "live",
       "signals": 22,
       "selected": 2,
       "tp": 2,
