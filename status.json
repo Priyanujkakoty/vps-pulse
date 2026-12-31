@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:07:36Z",
+  "generated_at": "2026-12-31T13:08:46Z",
   "service_active": true,
   "autotrading": true,
   "experts_loaded": 9,
@@ -18,7 +18,7 @@
   "start_balance": 4700.97,
   "all_pnl": 42.55999999999949,
   "day_pnl": -27.300000000000182,
-  "uptime": "1 week, 2 days, 3 hours, 40 minutes",
+  "uptime": "1 week, 2 days, 3 hours, 41 minutes",
   "last_backup": "fx6v2-2026-12-31.tar.gz (13h ago)",
   "recent_trades": [
     {
@@ -68,8 +68,8 @@
       "mode": "live",
       "signals": 40,
       "selected": 1,
-      "tp": 2,
-      "sl": 2,
+      "tp": 0,
+      "sl": 1,
       "parity": true
     },
     {
@@ -77,8 +77,8 @@
       "mode": "live",
       "signals": 55,
       "selected": 6,
-      "tp": 10,
-      "sl": 14,
+      "tp": 1,
+      "sl": 3,
       "parity": true
     },
     {
@@ -96,7 +96,7 @@
       "signals": 15,
       "selected": 1,
       "tp": 0,
-      "sl": 2,
+      "sl": 1,
       "parity": true
     },
     {
@@ -131,7 +131,7 @@
       "mode": "shadow",
       "signals": 22,
       "selected": 2,
-      "tp": 3,
+      "tp": 2,
       "sl": 0,
       "parity": true
     },
@@ -141,7 +141,7 @@
       "signals": 21,
       "selected": 3,
       "tp": 2,
-      "sl": 3,
+      "sl": 1,
       "parity": true
     }
   ],
