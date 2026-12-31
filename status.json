@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T12:36:38Z",
+  "generated_at": "2026-12-31T13:05:01Z",
   "service_active": true,
   "autotrading": true,
   "experts_loaded": 9,
@@ -18,8 +18,8 @@
   "start_balance": 4700.97,
   "all_pnl": 42.55999999999949,
   "day_pnl": -27.300000000000182,
-  "uptime": "1 week, 2 days, 3 hours, 9 minutes",
-  "last_backup": "fx6v2-2026-12-31.tar.gz (12h ago)",
+  "uptime": "1 week, 2 days, 3 hours, 38 minutes",
+  "last_backup": "fx6v2-2026-12-31.tar.gz (13h ago)",
   "recent_trades": [
     {
       "symbol": "GBPUSD",
@@ -113,7 +113,7 @@
       "mode": "live",
       "signals": 19,
       "selected": 0,
-      "tp": 6,
+      "tp": 7,
       "sl": 12,
       "parity": null
     },
