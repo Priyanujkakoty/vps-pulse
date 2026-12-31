@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-12-31T12:36:38Z",
+  "service_active": true,
+  "autotrading": true,
+  "experts_loaded": 9,
+  "open_positions": 0,
+  "open_orders": 0,
+  "ag_charts": 3,
+  "verifier_pass": true,
+  "equity": 4743.53,
+  "daily_floor": 4506.35,
+  "trailing_floor": 4618.24,
+  "aggregate_cap": 71.15,
+  "aggregate_pct": 0.0,
+  "open_risk_usd": 0.0,
+  "day_anchor": 4770.83,
+  "blocked": false,
+  "start_balance": 4700.97,
+  "all_pnl": 42.55999999999949,
+  "day_pnl": -27.300000000000182,
+  "uptime": "1 week, 2 days, 3 hours, 9 minutes",
+  "last_backup": "fx6v2-2026-12-31.tar.gz (12h ago)",
+  "recent_trades": [
+    {
+      "symbol": "GBPUSD",
+      "direction": "Long",
+      "entry": "1.27057000",
+      "exit": "1.27119000",
+      "net_r": 0.4593,
+      "time": "2026.12.31 11:15"
+    },
+    {
+      "symbol": "GBPUSD",
+      "direction": "Short",
+      "entry": "1.27118000",
+      "exit": "1.26983000",
+      "net_r": 1.3366,
+      "time": "2026.12.30 18:30"
+    },
+    {
+      "symbol": "EURUSD",
+      "direction": "Long",
+      "entry": "1.06869000",
+      "exit": "1.06995000",
+      "net_r": 0.7975,
+      "time": "2026.12.21 11:00"
+    },
+    {
+      "symbol": "GBPUSD",
+      "direction": "Long",
+      "entry": "1.27819000",
+      "exit": "1.27843000",
+      "net_r": 0.2,
+      "time": "2026.12.21 01:45"
+    },
+    {
+      "symbol": "GBPUSD",
+      "direction": "Long",
+      "entry": "1.27751000",
+      "exit": "1.27867000",
+      "net_r": 0.7436,
+      "time": "2026.12.17 18:30"
+    }
+  ],
+  "pairs": [
+    {
+      "symbol": "EURUSD",
+      "mode": "live",
+      "signals": 40,
+      "selected": 1,
+      "tp": 18,
+      "sl": 18,
+      "parity": null
+    },
+    {
+      "symbol": "GBPUSD",
+      "mode": "live",
+      "signals": 55,
+      "selected": 6,
+      "tp": 15,
+      "sl": 30,
+      "parity": null
+    },
+    {
+      "symbol": "AUDUSD",
+      "mode": "live",
+      "signals": 51,
+      "selected": 1,
+      "tp": 25,
+      "sl": 24,
+      "parity": null
+    },
+    {
+      "symbol": "USDJPY",
+      "mode": "shadow",
+      "signals": 15,
+      "selected": 1,
+      "tp": 7,
+      "sl": 8,
+      "parity": null
+    },
+    {
+      "symbol": "EURGBP",
+      "mode": "live",
+      "signals": 18,
+      "selected": 0,
+      "tp": 4,
+      "sl": 13,
+      "parity": null
+    },
+    {
+      "symbol": "USDCHF",
+      "mode": "live",
+      "signals": 19,
+      "selected": 0,
+      "tp": 6,
+      "sl": 12,
+      "parity": null
+    },
+    {
+      "symbol": "NZDUSD",
+      "mode": "shadow",
+      "signals": 21,
+      "selected": 0,
+      "tp": 14,
+      "sl": 6,
+      "parity": null
+    },
+    {
+      "symbol": "USDCAD",
+      "mode": "shadow",
+      "signals": 22,
+      "selected": 2,
+      "tp": 12,
+      "sl": 9,
+      "parity": null
+    },
+    {
+      "symbol": "GBPJPY",
+      "mode": "shadow",
+      "signals": 21,
+      "selected": 3,
+      "tp": 6,
+      "sl": 15,
+      "parity": null
+    }
+  ],
+  "alerts": [],
+  "system_ok": true
+}

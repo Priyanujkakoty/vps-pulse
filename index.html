@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPS Pulse — TS v2b Live Status</title>
+<style>
+  :root{
+    --bg:#0c0d10; --panel:#14161a; --panel2:#1a1d22; --line:#262a31;
+    --txt:#e8eaf0; --mut:#9aa3b2; --dim:#6b7482;
+    --green:#3dd68c; --red:#f26d6d; --amber:#f5b84c; --blue:#5aa9ff;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:20px 16px 60px}
+  .wrap{max-width:1060px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  h1{font-size:26px;font-weight:700;letter-spacing:-.02em}
+  h1 span{color:var(--green)}
+  .sub{color:var(--mut);font-size:13px;margin-top:4px}
+  .updated{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .updated b{color:var(--mut);font-weight:500}
+
+  /* status banner */
+  .banner{border-radius:var(--radius);padding:16px 20px;margin-bottom:18px;display:flex;align-items:center;gap:14px;border:1px solid var(--line)}
+  .banner.ok{background:#12211a;border-color:#1e3a2c}
+  .banner.warn{background:#2a2111;border-color:#4a3a17}
+  .banner.bad{background:#2a1416;border-color:#4a1e22}
+  .dot{width:14px;height:14px;border-radius:50%;flex:none}
+  .dot.ok{background:var(--green);box-shadow:0 0 12px var(--green)}
+  .dot.warn{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+  .dot.bad{background:var(--red);box-shadow:0 0 12px var(--red)}
+  .banner .t{font-size:17px;font-weight:600}
+  .banner .s{font-size:13px;color:var(--mut)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:12px;font-weight:600}
+  .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+  .row:first-of-type{border-top:none}
+  .row .k{color:var(--mut)}
+  .row .v{font-weight:600;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+  .pill.g{background:#17301f;color:var(--green)}
+  .pill.r{background:#30171a;color:var(--red)}
+  .pill.a{background:#33270f;color:var(--amber)}
+  .pill.n{background:#22262e;color:var(--mut)}
+  .bar{height:8px;border-radius:99px;background:#22262e;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;border-radius:99px}
+  .pos{color:var(--green)} .neg{color:var(--red)} .mut{color:var(--mut)}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;color:var(--dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line);font-weight:600}
+  td{padding:10px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:none}
+  .sym{font-weight:700}
+  .dir-long{color:var(--blue)} .dir-short{color:var(--amber)}
+  .win{color:var(--green);font-weight:700} .loss{color:var(--red);font-weight:700}
+  .empty{color:var(--mut);font-size:14px;padding:14px 0}
+
+  .section{margin-top:22px}
+  .section h2{font-size:16px;font-weight:700;margin-bottom:12px}
+  .foot{margin-top:30px;font-size:12px;color:var(--dim);line-height:1.6}
+  .foot code{background:#1c1f25;padding:1px 6px;border-radius:6px;color:var(--mut)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.two{grid-template-columns:1fr} .big{font-size:24px}}
+  .refreshbar{height:3px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .refreshbar i{display:block;height:100%;background:var(--green);width:0%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>VPS <span>Pulse</span></h1>
+      <div class="sub">TS v2b live trading — account summary (no secrets on this page)</div>
+    </div>
+    <div class="updated">Last update <b id="updTime">—</b><br><span id="updAgo">loading…</span></div>
+  </header>
+
+  <div class="refreshbar"><i id="refreshBar"></i></div>
+
+  <div class="banner" id="banner">
+    <div class="dot" id="bannerDot"></div>
+    <div>
+      <div class="t" id="bannerTitle">Connecting…</div>
+      <div class="s" id="bannerSub">Waiting for status data.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Equity &amp; Balance</h3>
+      <div class="big" id="equity">—</div>
+      <div class="row"><span class="k">Day anchor</span><span class="v" id="dayAnchor">—</span></div>
+      <div class="row"><span class="k">Today P&amp;L</span><span class="v" id="dayPnl">—</span></div>
+      <div class="row"><span class="k">All-time P&amp;L</span><span class="v" id="allPnl">—</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Risk Floors</h3>
+      <div class="row"><span class="k">Daily floor</span><span class="v" id="dailyFloor">—</span></div>
+      <div class="bar"><i id="dailyBar" style="background:var(--blue)"></i></div>
+      <div class="row" style="margin-top:10px"><span class="k">Trailing floor</span><span class="v" id="trailFloor">—</span></div>
+      <div class="bar"><i id="trailBar" style="background:var(--amber)"></i></div>
+      <div class="row" style="margin-top:10px"><span class="k">Headroom (tightest)</span><span class="v" id="headroom">—</span></div>
+    </div>
+
+    <div class="card">
+      <h3>System Health</h3>
+      <div class="row"><span class="k">Trading service</span><span id="svcPill"></span></div>
+      <div class="row"><span class="k">Auto-trading</span><span id="autoPill"></span></div>
+      <div class="row"><span class="k">Experts loaded</span><span class="v" id="experts">—</span></div>
+      <div class="row"><span class="k">Verifier</span><span id="verifPill"></span></div>
+      <div class="row"><span class="k">Uptime</span><span class="v" id="uptime">—</span></div>
+      <div class="row"><span class="k">Nightly backup</span><span class="v" id="backup">—</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Open Risk</h3>
+      <div class="big" id="openRisk">—</div>
+      <div class="row"><span class="k">Open positions</span><span class="v" id="openPos">—</span></div>
+      <div class="row"><span class="k">Pending orders</span><span class="v" id="openOrd">—</span></div>
+      <div class="row"><span class="k">Aggregate cap</span><span class="v" id="aggCap">—</span></div>
+      <div class="row"><span class="k">Blocked?</span><span id="blockedPill"></span></div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h3>Recent Real Trades</h3>
+      <div id="trades"><div class="empty">Loading…</div></div>
+    </div>
+    <div class="card">
+      <h3>Alerts</h3>
+      <div id="alerts"><div class="empty">Loading…</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3>Pair Activity — Live vs Shadow</h3>
+      <div id="pairs"><div class="empty">Loading…</div></div>
+      <div class="foot" style="margin-top:12px">
+        <b>Live</b> = real money pairs. <b>Shadow</b> = log-only test pairs (no orders).
+        Selection = signals cleared the confidence bar. Parity = VPS scores match research model exactly.
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    Data source: <code>status.json</code> next to this page, refreshed by the VPS every 5 minutes.
+    This page is read-only — it cannot place trades or change settings.
+    Refreshes automatically every 60 seconds.
+  </div>
+</div>
+
+<script>
+const REFRESH_MS = 60000;
+let nextRefreshIn = REFRESH_MS;
+
+function fmt$(n){ if(n==null||isNaN(n)) return "—"; const s=n<0?"−":""; return s+"$"+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmtR(n){ if(n==null||isNaN(n)) return "—"; const s=n>0?"+":(n<0?"−":""); return s+Math.abs(n).toFixed(2)+"R"; }
+function ago(iso){
+  if(!iso) return "—";
+  const s = Math.max(0, Math.floor((Date.now()-new Date(iso).getTime())/1000));
+  if(s<60) return s+"s ago";
+  const m=Math.floor(s/60); if(m<60) return m+"m ago";
+  const h=Math.floor(m/60); if(h<48) return h+"h "+(m%60)+"m ago";
+  return Math.floor(h/24)+"d ago";
+}
+function pill(txt, cls){ return '<span class="pill '+cls+'">'+txt+'</span>'; }
+
+async function load(){
+  try{
+    const res = await fetch("status.json?t="+Date.now(), {cache:"no-store"});
+    if(!res.ok) throw new Error("status.json "+res.status);
+    const d = await res.json();
+    render(d);
+  }catch(e){
+    document.getElementById("banner").className = "banner bad";
+    document.getElementById("bannerDot").className = "dot bad";
+    document.getElementById("bannerTitle").textContent = "No data yet";
+    document.getElementById("bannerSub").textContent = "Waiting for the VPS writer to publish status.json ("+e.message+").";
+    document.getElementById("updAgo").textContent = "no data";
+  }
+}
+
+function render(d){
+  const t = d.generated_at ? new Date(d.generated_at) : new Date();
+  document.getElementById("updTime").textContent = t.toLocaleString();
+  document.getElementById("updAgo").textContent = "updated " + ago(d.generated_at);
+
+  // banner logic
+  const ageMin = (Date.now()-t.getTime())/60000;
+  const banner = document.getElementById("banner");
+  const dot = document.getElementById("bannerDot");
+  const bt = document.getElementById("bannerTitle");
+  const bs = document.getElementById("bannerSub");
+  if(!d.system_ok){
+    banner.className="banner bad"; dot.className="dot bad";
+    bt.textContent="Problem detected";
+    bs.textContent=(d.alerts&&d.alerts[0])||"Check the VPS.";
+  } else if(ageMin>15){
+    banner.className="banner warn"; dot.className="dot warn";
+    bt.textContent="Data is stale ("+Math.round(ageMin)+" min old)";
+    bs.textContent="The VPS writer may be delayed. Trading health below is from the last heartbeat.";
+  } else {
+    banner.className="banner ok"; dot.className="dot ok";
+    bt.textContent="All systems normal";
+    bs.textContent="Trading armed · verifier PASS · heartbeat fresh.";
+  }
+
+  // money
+  document.getElementById("equity").textContent = fmt$(d.equity);
+  document.getElementById("dayAnchor").textContent = fmt$(d.day_anchor);
+  const dp = d.day_pnl;
+  const dpEl = document.getElementById("dayPnl");
+  dpEl.textContent = fmt$(dp); dpEl.className = "v "+(dp>=0?"pos":"neg");
+  const ap = (d.all_pnl!=null)?d.all_pnl:((d.equity!=null&&d.start_balance!=null)?d.equity-d.start_balance:null);
+  const apEl = document.getElementById("allPnl");
+  apEl.textContent = fmt$(ap); apEl.className = "v "+(ap>=0?"pos":"neg");
+
+  // floors
+  document.getElementById("dailyFloor").textContent = fmt$(d.daily_floor);
+  document.getElementById("trailFloor").textContent = fmt$(d.trailing_floor);
+  function barPct(floor){
+    if(d.equity==null||floor==null) return 0;
+    const base = d.start_balance||d.equity;
+    const range = Math.max(1, base-floor);
+    return Math.min(100, Math.max(0, (d.equity-floor)/range*100));
+  }
+  document.getElementById("dailyBar").style.width = barPct(d.daily_floor)+"%";
+  document.getElementById("trailBar").style.width = barPct(d.trailing_floor)+"%";
+  const heads = [];
+  if(d.equity!=null&&d.daily_floor!=null) heads.push(["daily", d.equity-d.daily_floor]);
+  if(d.equity!=null&&d.trailing_floor!=null) heads.push(["trailing", d.equity-d.trailing_floor]);
+  if(heads.length){
+    heads.sort((a,b)=>a[1]-b[1]);
+    const h = heads[0];
+    const el = document.getElementById("headroom");
+    el.textContent = fmt$(h[1])+" ("+h[0]+")";
+    el.style.color = h[1] < 100 ? "var(--red)" : (h[1] < 250 ? "var(--amber)" : "");
+  }
+
+  // health
+  document.getElementById("svcPill").innerHTML = d.service_active ? pill("ACTIVE","g") : pill("DOWN","r");
+  document.getElementById("autoPill").innerHTML = d.autotrading ? pill("ON","g") : pill("OFF","r");
+  document.getElementById("experts").textContent = d.experts_loaded!=null ? d.experts_loaded+" / 9" : "—";
+  document.getElementById("verifPill").innerHTML = d.verifier_pass ? pill("PASS","g") : pill("FAIL","r");
+  document.getElementById("uptime").textContent = d.uptime || "—";
+  document.getElementById("backup").textContent = d.last_backup || "—";
+
+  // open risk
+  document.getElementById("openRisk").textContent = fmt$(d.open_risk_usd);
+  document.getElementById("openPos").textContent = d.open_positions!=null?d.open_positions:"—";
+  document.getElementById("openOrd").textContent = d.open_orders!=null?d.open_orders:"—";
+  document.getElementById("aggCap").textContent = fmt$(d.aggregate_cap)+" ("+(d.aggregate_pct!=null?d.aggregate_pct.toFixed(2)+"%":"—")+")";
+  document.getElementById("blockedPill").innerHTML = d.blocked ? pill("BLOCKED","r") : pill("Clear","g");
+
+  // trades
+  const tw = document.getElementById("trades");
+  if(d.recent_trades && d.recent_trades.length){
+    let h = "<table><tr><th>Pair</th><th>Dir</th><th>Entry → Exit</th><th>Result</th></tr>";
+    for(const tr of d.recent_trades){
+      const win = tr.net_r!=null && tr.net_r>0;
+      const res = tr.net_r==null ? '<span class="mut">open</span>' :
+        '<span class="'+(win?"win":"loss")+'">'+fmtR(tr.net_r)+'</span>';
+      h += "<tr><td class='sym'>"+tr.symbol+"</td><td class='"+(tr.direction==="Long"?"dir-long":"dir-short")+"'>"+tr.direction+"</td>"+
+           "<td class='mut'>"+(tr.entry||"—")+" → "+(tr.exit||"—")+"</td><td>"+res+"</td></tr>";
+    }
+    tw.innerHTML = h+"</table>";
+  } else {
+    tw.innerHTML = "<div class='empty'>No recent trades.</div>";
+  }
+
+  // alerts
+  const aw = document.getElementById("alerts");
+  if(d.alerts && d.alerts.length){
+    aw.innerHTML = d.alerts.map(a=>"<div class='row'><span>"+a+"</span></div>").join("");
+  } else {
+    aw.innerHTML = "<div class='empty'>No active alerts. ✅</div>";
+  }
+
+  // pairs
+  const pw = document.getElementById("pairs");
+  if(d.pairs && d.pairs.length){
+    let h = "<table><tr><th>Pair</th><th>Mode</th><th>Signals</th><th>Selected</th><th>Outcomes TP/SL</th><th>Parity</th></tr>";
+    for(const p of d.pairs){
+      const mode = p.mode==="live" ? pill("LIVE","g") : pill("Shadow","n");
+      const par = p.parity===true ? pill("PASS","g") : (p.parity===false ? pill("FAIL","r") : pill("—","n"));
+      h += "<tr><td class='sym'>"+p.symbol+"</td><td>"+mode+"</td><td>"+(p.signals??"—")+"</td><td>"+
+           (p.selected??"—")+"</td><td class='mut'>"+(p.tp!=null?p.tp+" / "+p.sl:"—")+"</td><td>"+par+"</td></tr>";
+    }
+    pw.innerHTML = h+"</table>";
+  } else {
+    pw.innerHTML = "<div class='empty'>No pair data yet.</div>";
+  }
+}
+
+setInterval(()=>{
+  nextRefreshIn -= 1000;
+  if(nextRefreshIn<=0){ nextRefreshIn = REFRESH_MS; load(); }
+  document.getElementById("refreshBar").style.width = ((REFRESH_MS-nextRefreshIn)/REFRESH_MS*100)+"%";
+},1000);
+
+load();
+setTimeout(load, 1500);
+</script>
+</body>
+</html>
