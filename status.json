@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:05:01Z",
+  "generated_at": "2026-12-31T13:07:36Z",
   "service_active": true,
   "autotrading": true,
   "experts_loaded": 9,
@@ -18,7 +18,7 @@
   "start_balance": 4700.97,
   "all_pnl": 42.55999999999949,
   "day_pnl": -27.300000000000182,
-  "uptime": "1 week, 2 days, 3 hours, 38 minutes",
+  "uptime": "1 week, 2 days, 3 hours, 40 minutes",
   "last_backup": "fx6v2-2026-12-31.tar.gz (13h ago)",
   "recent_trades": [
     {
@@ -68,81 +68,81 @@
       "mode": "live",
       "signals": 40,
       "selected": 1,
-      "tp": 18,
-      "sl": 18,
-      "parity": null
+      "tp": 2,
+      "sl": 2,
+      "parity": true
     },
     {
       "symbol": "GBPUSD",
       "mode": "live",
       "signals": 55,
       "selected": 6,
-      "tp": 15,
-      "sl": 30,
-      "parity": null
+      "tp": 10,
+      "sl": 14,
+      "parity": true
     },
     {
       "symbol": "AUDUSD",
       "mode": "live",
       "signals": 51,
       "selected": 1,
-      "tp": 25,
-      "sl": 24,
-      "parity": null
+      "tp": 0,
+      "sl": 0,
+      "parity": true
     },
     {
       "symbol": "USDJPY",
       "mode": "shadow",
       "signals": 15,
       "selected": 1,
-      "tp": 7,
-      "sl": 8,
-      "parity": null
+      "tp": 0,
+      "sl": 2,
+      "parity": true
     },
     {
       "symbol": "EURGBP",
       "mode": "live",
       "signals": 18,
       "selected": 0,
-      "tp": 4,
-      "sl": 13,
-      "parity": null
+      "tp": 0,
+      "sl": 0,
+      "parity": true
     },
     {
       "symbol": "USDCHF",
       "mode": "live",
       "signals": 19,
       "selected": 0,
-      "tp": 7,
-      "sl": 12,
-      "parity": null
+      "tp": 0,
+      "sl": 0,
+      "parity": true
     },
     {
       "symbol": "NZDUSD",
       "mode": "shadow",
       "signals": 21,
       "selected": 0,
-      "tp": 14,
-      "sl": 6,
-      "parity": null
+      "tp": 0,
+      "sl": 0,
+      "parity": true
     },
     {
       "symbol": "USDCAD",
       "mode": "shadow",
       "signals": 22,
       "selected": 2,
-      "tp": 12,
-      "sl": 9,
-      "parity": null
+      "tp": 3,
+      "sl": 0,
+      "parity": true
     },
     {
       "symbol": "GBPJPY",
       "mode": "shadow",
       "signals": 21,
       "selected": 3,
-      "tp": 6,
-      "sl": 15,
-      "parity": null
+      "tp": 2,
+      "sl": 3,
+      "parity": true
     }
   ],
   "alerts": [],
