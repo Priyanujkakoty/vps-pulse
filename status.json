@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T08:30:01Z",
+  "generated_at": "2027-01-01T08:35:02Z",
   "service_active": true,
   "autotrading": true,
   "experts_loaded": 9,
@@ -18,7 +18,7 @@
   "start_balance": 4700.97,
   "all_pnl": 78.01999999999953,
   "day_pnl": 8.159999999999854,
-  "uptime": "1 week, 2 days, 23 hours, 3 minutes",
+  "uptime": "1 week, 2 days, 23 hours, 8 minutes",
   "last_backup": "fx6v2-2027-01-01.tar.gz (8h ago)",
   "recent_trades": [
     {
