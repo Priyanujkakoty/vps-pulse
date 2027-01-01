@@ -52,11 +52,11 @@
   .pill.g{color:var(--green);border-color:#14532d}.pill.r{color:var(--red);border-color:#7f1d1d}.pill.n{color:var(--mut)}
   .pill.a{color:var(--gold);border-color:#854d0e}
 
-  #p-topleft{top:104px;left:38px}
-  #p-topright{top:104px;right:38px;text-align:left}
-  #p-botleft{bottom:104px;left:38px}
-  #p-botright{bottom:104px;right:38px}
-  #p-topmid{top:104px;left:50%;transform:translateX(-50%);min-width:300px}
+  #p-topleft{top:96px;left:30px;transform:scale(.86);transform-origin:top left}
+  #p-topright{top:96px;right:30px;text-align:left;transform:scale(.86);transform-origin:top right}
+  #p-botleft{bottom:96px;left:30px;transform:scale(.86);transform-origin:bottom left}
+  #p-botright{bottom:96px;right:30px;transform:scale(.86);transform-origin:bottom right}
+  #p-topmid{top:96px;left:50%;transform:translateX(-50%) scale(.86);min-width:300px}
 
   /* pair micro-table inside left panel */
   .ptable{width:100%;border-collapse:collapse;font-size:11px}
@@ -193,9 +193,9 @@ renderer.setSize(innerWidth, innerHeight);
 container.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x000205, 0.016);
-const camera = new THREE.PerspectiveCamera(46, innerWidth/innerHeight, 0.1, 300);
-camera.position.set(0, 7.5, 34);
-camera.lookAt(0,0,0);
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 300);
+camera.position.set(0, 6.2, 37);
+camera.lookAt(0,-0.4,0);
 
 // lights (for phong shading on cores)
 scene.add(new THREE.AmbientLight(0x1b3a52, 1.6));
@@ -424,8 +424,8 @@ function animate(){
   beam.material.opacity = 0.10 + 0.06*Math.sin(t*1.3);
   // gentle camera drift + parallax to mouse
   camera.position.x = Math.sin(t*0.11)*1.6 + mouseX*2.2;
-  camera.position.y = 7.5 + Math.cos(t*0.09)*0.7 - mouseY*1.2;
-  camera.lookAt(0,0,0);
+  camera.position.y = 6.2 + Math.cos(t*0.09)*0.7 - mouseY*1.2;
+  camera.lookAt(0,-0.4,0);
   renderer.render(scene,camera);
 }
 let mouseX=0, mouseY=0;
