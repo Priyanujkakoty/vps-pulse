@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T14:00:01Z",
+  "generated_at": "2027-01-01T14:00:20Z",
   "service_active": true,
   "autotrading": true,
   "experts_loaded": 9,
@@ -145,6 +145,48 @@
       "parity": true
     }
   ],
+  "last_decision": {
+    "symbol": "EURGBP",
+    "direction": "Long",
+    "prob": 0.41149501013686934,
+    "bar": 0.65,
+    "verdict": "OBSERVE",
+    "time": "2026.12.31 23:30",
+    "top_features": [
+      {
+        "name": "dir",
+        "impact": -0.0358
+      },
+      {
+        "name": "ret100",
+        "impact": -0.034
+      },
+      {
+        "name": "atr_ratio",
+        "impact": -0.0299
+      },
+      {
+        "name": "dist_hi",
+        "impact": -0.0296
+      },
+      {
+        "name": "hour",
+        "impact": -0.0291
+      },
+      {
+        "name": "risk_pct",
+        "impact": -0.0235
+      },
+      {
+        "name": "cost_r",
+        "impact": 0.0219
+      },
+      {
+        "name": "dist_lo",
+        "impact": -0.0188
+      }
+    ]
+  },
   "alerts": [],
   "system_ok": true
 }
